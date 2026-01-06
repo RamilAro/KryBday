@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kryzl's Birthday</title>
+
+  <!-- Mystical-ish fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#fff3e6;
+      --bg2:#ffe3c6;
+      --bg3:#ffd2a1;
+
+      --ink:#2a1a12;
+      --muted:#5a3a2e;
+
+      --accent:#ff9f4a;
+      --accent2:#ffcc8a;
+      --glow: rgba(255, 159, 74, 0.55);
+      --cardFront:#fff7ee;
+      --cardEdge:#f4c08e;
+
+      --shadow: 0 18px 50px rgba(40, 20, 10, 0.15);
+    }
+
+    *{ box-sizing:border-box; }
+    html, body { height:100%; margin:0; }
+    body{
+      font-family: "Quicksand", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(1200px 700px at 20% 10%, var(--bg3), transparent 60%),
+                  radial-gradient(900px 600px at 80% 20%, var(--bg2), transparent 55%),
+                  linear-gradient(135deg, var(--bg1), #ffffff 70%);
+      overflow-x:hidden;
+    }
+
+    .aura{
+      position: fixed;
+      inset: -40vh -40vw;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 30% 35%, rgba(255,159,74,0.25), transparent 35%),
+        radial-gradient(circle at 70% 45%, rgba(255,205,138,0.28), transparent 40%),
+        radial-gradient(circle at 40% 70%, rgba(255,135,60,0.18), transparent 45%);
+      filter: blur(18px);
+      animation: floatAura 10s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+    @keyframes floatAura{
+      0% { transform: translate3d(-10px, -10px, 0) scale(1.02); }
+      100% { transform: translate3d(15px, 10px, 0) scale(1.06); }
+    }
+
+    .sparkles{
+      position: fixed;
+      inset:0;
+      pointer-events:none;
+      z-index: 1;
+      opacity: 0.55;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.8) 0 1px, transparent 2px),
+        radial-gradient(circle, rgba(255,255,255,0.65) 0 1px, transparent 2px),
+        radial-gradient(circle, rgba(255,255,255,0.5) 0 1px, transparent 2px);
+      background-size: 140px 140px, 220px 220px, 320px 320px;
+      background-position: 0 0, 60px 30px, 120px 90px;
+      animation: drift 14s linear infinite;
+      mix-blend-mode: screen;
+    }
+    @keyframes drift{
+      from { transform: translateY(0); }
+      to   { transform: translateY(-120px); }
+    }
+
+    .wrap{
+      position: relative;
+      z-index: 2;
+      min-height: 100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 36px 16px;
+    }
+
+    .panel{
+      width: min(980px, 100%);
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 159, 74, 0.25);
+      backdrop-filter: blur(10px);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 28px 18px 22px;
+      position: relative;
+      overflow:hidden;
+    }
+
+
+    .panel::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: linear-gradient(120deg,
+        transparent 10%,
+        rgba(255, 159, 74, 0.18) 35%,
+        rgba(255, 205, 138, 0.14) 55%,
+        transparent 85%);
+      transform: translateX(-40%);
+      animation: sheen 7s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes sheen{
+      0%   { transform: translateX(-60%); opacity:0.55; }
+      50%  { transform: translateX(20%);  opacity:0.85; }
+      100% { transform: translateX(80%);  opacity:0.55; }
+    }
+
+    header{
+      text-align:center;
+      padding: 10px 10px 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .title{
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-size: clamp(28px, 4.2vw, 46px);
+      margin: 0 0 10px;
+      text-shadow: 0 0 18px rgba(255,159,74,0.35);
+    }
+
+    .subtitle{
+      margin: 0 auto;
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .divider{
+      width: min(520px, 90%);
+      height: 1px;
+      margin: 18px auto 10px;
+      background: linear-gradient(90deg, transparent, rgba(255,159,74,0.55), transparent);
+    }
+
+    .controls{
+      display:flex;
+      justify-content:center;
+      gap: 10px;
+      margin: 18px 0 6px;
+      position: relative;
+      z-index: 2;
+      flex-wrap: wrap;
+    }
+
+    button{
+      appearance:none;
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #2a1a12;
+      background: linear-gradient(180deg, #ffd7ad, #ffb066);
+      box-shadow: 0 10px 22px rgba(255,159,74,0.25);
+      transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease;
+    }
+    button:hover{
+      transform: translateY(-1px);
+      filter: brightness(1.02);
+      box-shadow: 0 14px 28px rgba(255,159,74,0.28);
+    }
+    button:active{
+      transform: translateY(1px);
+    }
+
+    .prompt{
+		text-align:center;
+		font-size: 16px;
+		color: var(--ink);
+		margin: 14px auto 18px;
+		max-width: 72ch;
+		padding: 14px 16px;
+		position: relative;
+		z-index: 2;
+
+		background: linear-gradient(180deg, rgba(255, 235, 214, 0.92), rgba(255, 255, 255, 0.78));
+		border: 1px solid rgba(255, 159, 74, 0.35);
+		border-radius: 16px;
+		box-shadow:
+		  0 12px 26px rgba(40, 20, 10, 0.10),
+		  0 0 20px rgba(255, 159, 74, 0.18);
+		backdrop-filter: blur(8px);
+	}
+	.prompt::before{
+		content:"";
+		position:absolute;
+		left: 50%;
+		top: -10px;
+		transform: translateX(-50%);
+		width: 68px;
+		height: 18px;
+		border-radius: 999px;
+		background: radial-gradient(circle at 50% 50%, rgba(255,159,74,0.65), rgba(255,159,74,0.0) 70%);
+		filter: blur(0.2px);
+		opacity: 0.9;
+	}
+	
+	.prompt::after{
+		content:"";
+		position:absolute;
+		inset: 0;
+		border-radius: 16px;
+		pointer-events:none;
+		background: linear-gradient(120deg,
+		  transparent 20%,
+		  rgba(255,255,255,0.55) 40%,
+		  transparent 60%);
+		transform: translateX(-60%);
+		animation: promptSheen 5.2s ease-in-out infinite;
+		opacity: 0.6;
+		mix-blend-mode: screen;
+	}
+	
+	@keyframes promptSheen{
+		0%   { transform: translateX(-70%); }
+		55%  { transform: translateX(70%); }
+		100% { transform: translateX(70%); }
+	}
+
+
+
+	.grid{
+	  display:grid;
+	  grid-template-columns: repeat(5, minmax(0, 1fr));
+	  gap: clamp(8px, 1.2vw, 14px);
+	  padding: 8px 14px 18px;
+	  position: relative;
+	  z-index: 2;
+	  align-items: stretch;
+	}
+
+	.card{
+	  width: 100%;
+	  aspect-ratio: 2 / 3;
+	  max-height: min(42vh, 320px);
+	  perspective: 1000px;
+	  position: relative;
+	  margin: 0 auto;
+	}
+
+	.cardInner{
+	  position:absolute;
+	  inset:0;
+	  transform-style: preserve-3d;
+	  transition: transform 700ms cubic-bezier(.2,.8,.2,1);
+	  border-radius: 16px;
+	}
+
+
+	@media (max-width: 900px){
+	  .grid{ grid-template-columns: repeat(3, 1fr); }
+	  .card{ max-height: 36vh; }
+	}
+	@media (max-width: 560px){
+	  .grid{ grid-template-columns: repeat(2, 1fr); }
+	  .card{ max-height: 34vh; }
+	}
+
+
+    .card.is-flipped .cardInner{
+      transform: rotateY(180deg);
+    }
+
+    .face{
+      position:absolute;
+      inset:0;
+      border-radius: 16px;
+      backface-visibility: hidden;
+      overflow:hidden;
+      box-shadow: 0 10px 26px rgba(40, 20, 10, 0.16);
+      border: 1px solid rgba(255, 159, 74, 0.25);
+    }
+
+    .front{
+      background: linear-gradient(180deg, var(--cardFront), #fff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 0px;
+      position: relative;
+    }
+
+
+    .front::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 20%, rgba(255,159,74,0.25), transparent 55%),
+                  radial-gradient(circle at 70% 70%, rgba(255,205,138,0.20), transparent 55%);
+      filter: blur(10px);
+      opacity: 0.8;
+      pointer-events:none;
+    }
+
+
+    .front::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(120deg,
+        transparent 30%,
+        rgba(255,255,255,0.55) 45%,
+        transparent 60%);
+      transform: translateX(-60%);
+      animation: cardSheen 5.5s ease-in-out infinite;
+      opacity: 0.8;
+      pointer-events:none;
+    }
+    @keyframes cardSheen{
+      0%   { transform: translateX(-70%); }
+      55%  { transform: translateX(70%); }
+      100% { transform: translateX(70%); }
+    }
+
+    .frontContent{
+      width: 92%;
+      height: 92%;
+      border-radius: 14px;
+      border: 2px solid rgba(244, 192, 142, 0.6);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(255,159,74,0.12), transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(255,205,138,0.16), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.9));
+      padding: 10px;
+      text-align:center;
+    }
+
+    .sigil{
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      border: 2px dashed rgba(255,159,74,0.65);
+      box-shadow: 0 0 18px var(--glow);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      color: #6b2f14;
+      background: rgba(255, 224, 190, 0.65);
+    }
+    .frontLabel{
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-size: 14px;
+      color: #6b2f14;
+      text-transform: uppercase;
+    }
+    .frontHint{
+      font-size: 12px;
+      color: var(--muted);
+      opacity: 0.9;
+    }
+
+    .card buttonOverlay{
+      display:none;
+    }
+
+    .cardClickable{
+      position:absolute;
+      inset:0;
+      border:none;
+      background:transparent;
+      cursor:pointer;
+      border-radius:16px;
+      outline: none;
+    }
+    .cardClickable:focus-visible{
+      box-shadow: 0 0 0 3px rgba(255,159,74,0.35);
+    }
+
+    .back{
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #fff, #fff7ef);
+      padding: 12px;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+
+    .backTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+    }
+
+    .wishTitle{
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+      margin: 0;
+      color: #6b2f14;
+    }
+
+    .miniTag{
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,159,74,0.16);
+      border: 1px solid rgba(255,159,74,0.30);
+      color: #6b2f14;
+      white-space: nowrap;
+    }
+
+    .wishText{
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.35;
+      color: var(--muted);
+      min-height: 3.5em;
+    }
+
+    .imgBox{
+      flex: 1;
+      border-radius: 12px;
+      border: 1px solid rgba(255,159,74,0.25);
+      background: linear-gradient(180deg, rgba(255, 210, 161, 0.25), rgba(255,255,255,0.85));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      position: relative;
+    }
+
+    .imgBox img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    .placeholder{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding: 10px;
+      font-size: 12px;
+      color: rgba(90,58,46,0.75);
+      background: radial-gradient(circle at 50% 30%, rgba(255,159,74,0.18), transparent 0%);
+      pointer-events:none;
+    }
+
+    .card.is-flipped .cardClickable{
+      cursor: default;
+      pointer-events:none;
+    }
+
+    .footerNote{
+      text-align:center;
+      font-size: 12px;
+      color: rgba(90,58,46,0.75);
+      margin: 6px 10px 2px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hide{
+      display:none !important;
+    }
+	.heroImg{
+	  width: min(320px, 85%);  
+	  max-height: 250px;        
+	  object-fit: cover;
+	  border-radius: 14px;
+	  margin: 10px auto 6px;
+	  display: block;
+	}
+
+  </style>
+</head>
+
+<body>
+  <div class="aura"></div>
+  <div class="sparkles"></div>
+
+  <div class="wrap">
+    <main class="panel" role="main" aria-live="polite">
+      <header>
+        <h1 class="title" id="mainTitle">Happy Birthday Kryzl!</h1>
+        <div class="divider"></div>
+        <p class="subtitle" id="subTitle">
+          I totally remembered your birthday but I was just too busy making this HAHAHAHA
+        </p>
+
+        <div class="controls" id="controls">
+          <button id="nextBtn">Next</button>
+        </div>
+		<img class="heroImg" src="Benis.jpg" alt="Benis" onerror="this.style.display='none'">
+      </header>
+
+      <p class="prompt hide" id="promptText"></p>
+
+      <section class="grid hide" id="cardGrid" aria-label="Fortune cards">
+        <!-- Cards will be injected by JS -->
+      </section>
+
+      <p class="footerNote" id="footerNote">
+        Stay goated twin!
+      </p>
+    </main>
+  </div>
+
+  <script>
+    // ----- Content you can customize -----
+    // Front images (given by you)
+    const frontImages = ["Taram1.png","Taram2.png","Taram3.png","Taram4.png","Taram5.png"];
+
+    // Back-side: text + placeholder image filenames (replace later)
+    // Put your real images in the same folder and change these names.
+    const wishes = [
+      {
+        title: "#1",
+        tag: "A million cats",
+        text: "May a million cats approach you and may every 'pspspsps' work",
+        backImage: "PLACEHOLDER_1.jpg"
+      },
+      {
+        title: "#2",
+        tag: "Halo Emoji",
+        text: "May you stay brave when it matters, and soft when it’s safe",
+        backImage: "PLACEHOLDER_2.jpg"
+      },
+      {
+        title: "#3",
+        tag: "Less opps",
+        text: "May you be surrounded by people who make you happy!",
+        backImage: "PLACEHOLDER_3.jpg"
+      },
+      {
+        title: "#4",
+        tag: "Still no sleep",
+        text: "May your sleepless nights, deadline stress, and efforts be awarded! ",
+        backImage: "PLACEHOLDER_4.jpg"
+      },
+      {
+        title: "#5",
+        tag: "Rich tita?",
+        text: "May you always have the motivation to move forward, even on hard days.",
+        backImage: "PLACEHOLDER_5.jpg"
+      }
+    ];
+
+    const prompts = [
+      "This is my fortune telling for you!",
+      "Pick only one card and that will be what I wish for you!",
+      "You know what, pick another card because one isnt enough",
+      "Pick one more just because you have been so good to me!",
+      "What's one more, pick another",
+      "There's only one left just take it"
+    ];
+
+    // ----- State -----
+    let step = 0;            // 0 intro, then goes to 1 (show fortune), etc.
+    let pickedCount = 0;     // how many cards have been flipped
+    const flipped = new Set();
+
+    // ----- Elements -----
+    const nextBtn = document.getElementById("nextBtn");
+    const mainTitle = document.getElementById("mainTitle");
+    const subTitle = document.getElementById("subTitle");
+    const promptText = document.getElementById("promptText");
+    const cardGrid = document.getElementById("cardGrid");
+    const controls = document.getElementById("controls");
+
+    // Build cards
+    function buildCards(){
+      cardGrid.innerHTML = "";
+      for(let i=0; i<5; i++){
+        const card = document.createElement("div");
+        card.className = "card";
+        card.dataset.index = i;
+
+        card.innerHTML = `
+          <div class="cardInner">
+            <div class="face front">
+              <img src="${frontImages[i]}" alt="Card front ${i+1}" style="
+                position:absolute; inset:0; width:100%; height:100%;
+                object-fit:cover; opacity:0.92;
+                filter: saturate(1.05) contrast(1.03);
+              " onerror="this.style.display='none'">
+              <div class="frontContent">
+                <div class="sigil">${i+1}</div>
+                <div class="frontLabel">Mystic Card</div>
+                <div class="frontHint">Tap to reveal</div>
+              </div>
+            </div>
+
+            <div class="face back">
+              <div class="backTop">
+                <h3 class="wishTitle">${wishes[i].title}</h3>
+                <span class="miniTag">${wishes[i].tag}</span>
+              </div>
+
+              <p class="wishText">${wishes[i].text}</p>
+
+              <div class="imgBox">
+                <img src="${wishes[i].backImage}" alt="Back image placeholder ${i+1}"
+                     onerror="this.style.display='none'">
+              </div>
+            </div>
+          </div>
+          <button class="cardClickable" aria-label="Pick card ${i+1}"></button>
+        `;
+
+        const btn = card.querySelector(".cardClickable");
+        btn.addEventListener("click", () => onPick(i, card));
+
+        cardGrid.appendChild(card);
+      }
+    }
+
+    function setPromptByPickCount(){
+		const map = { 0: 1, 1: 2, 2: 3, 3: 4, 4: 5 };
+		promptText.textContent = prompts[ map[pickedCount] ];
+
+		// NEW: little pop animation each time text updates
+		promptText.classList.remove("pop");
+		void promptText.offsetWidth; // force reflow to restart animation
+		promptText.classList.add("pop");
+	}
+
+    function showFortuneStage(){
+      mainTitle.textContent = "These are the Taram cards";
+      subTitle.textContent = "Each card is a wish for you!";
+      promptText.classList.remove("hide");
+      cardGrid.classList.remove("hide");
+      buildCards();
+      setPromptByPickCount();
+
+      // remove the Next button once cards are shown
+      controls.classList.add("hide");
+    }
+
+    function onPick(index, cardEl){
+      if (flipped.has(index)) return; // already flipped
+      flipped.add(index);
+
+      // flip it
+      cardEl.classList.add("is-flipped");
+      pickedCount++;
+
+      // update prompt after a short beat
+      setTimeout(() => {
+        if (pickedCount < 5){
+          setPromptByPickCount();
+        } else {
+          promptText.textContent = "All five wishes unlocked. Happy Birthday!";
+          subTitle.textContent = "Keep these close. You deserve every good thing.";
+        }
+      }, 650);
+    }
+
+    // Intro button logic
+    nextBtn.addEventListener("click", () => {
+      showFortuneStage();
+    });
+
+  </script>
+</body>
+</html>
